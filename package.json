@@ -1,0 +1,17 @@
+{
+  "name": "sih2026-vehicle-register-backend",
+  "version": "1.0.0",
+  "description": "Backend API, AI visual classifier, and PDF generator for SIH 2026 Vehicle Register",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "generate-data": "node data/generate_dataset.js",
+    "generate-images": "node ml/generate_images.js",
+    "generate-pdf": "node generate_pdf.js",
+    "test-hand-audit": "node tests/hand_audit_test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}

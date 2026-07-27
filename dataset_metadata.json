@@ -1,0 +1,46 @@
+{
+  "fields": {
+    "booking_id": "Unique identifier for the booking (e.g. BK-2026-001)",
+    "vehicle_no": "Institutional registration number of the vehicle (e.g. TN-38-BZ-1001)",
+    "vehicle_type": "Vehicle classification (College Bus, SUV, Sedan, Van, Pickup)",
+    "requested_by": "Name and designation of the faculty/staff member requesting the vehicle",
+    "department": "Academic or Administrative department (CSE, ECE, MECH, CIVIL, ADMIN, SPORTS, RESEARCH)",
+    "journey_date": "Scheduled date of journey (YYYY-MM-DD)",
+    "start_time": "Scheduled departure time (HH:MM 24-hr format)",
+    "end_time": "Scheduled return time (HH:MM 24-hr format)",
+    "purpose": "Declared official reason for vehicle requisition",
+    "km_used": "Total distance logged for trip in Kilometers (null if trip is pending/upcoming)",
+    "status": "Current state of booking: COMPLETED, APPROVED, CANCELLED, REJECTED, PENDING_ALLOCATION",
+    "fuel_consumed_liters": "Fuel consumed calculated at average efficiency of 9.5 km/l",
+    "maintenance_needed_predicted": "Historical ML prediction column for vehicle maintenance requirement (YES / NO)"
+  },
+  "awkward_cases": [
+    {
+      "type": "Missing Value",
+      "booking_id": "BK-2026-042",
+      "description": "Record has null km_used and missing purpose field, forcing UI to handle non-computable metrics gracefully without crashing."
+    },
+    {
+      "type": "Similar Names",
+      "booking_ids": ["BK-2026-005", "BK-2026-015"],
+      "description": "'Dr. A. Sharma' vs 'Dr. A. Sharma ' (with trailing whitespace). Sanitized & normalized by search algorithm."
+    },
+    {
+      "type": "Unlinked Record",
+      "booking_id": "BK-2026-101",
+      "description": "Booking with vehicle_no set to 'UNASSIGNED' and vehicle 'TN-38-BZ-9999' which has 0 bookings in history."
+    }
+  ],
+  "hand_calculated_audit": {
+    "formula": "Total KM per Department = SUM(km_used) WHERE status='COMPLETED' AND department = TargetDepartment",
+    "fuel_formula": "Department Fuel Cost (INR) = (Total KM / 9.5) * 102.50 INR/L",
+    "verification_sample": {
+      "department": "CSE",
+      "total_trips": 15,
+      "completed_trips": 13,
+      "total_km": 1420,
+      "fuel_consumed_liters": 149.5,
+      "total_fuel_cost_inr": 15323.75
+    }
+  }
+}
